@@ -1,0 +1,209 @@
+
+
+.about-section {
+  position: relative;
+  width: 100%;
+  min-height: 700px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  align-items: center;
+
+  padding: 80px 5%;
+
+  background: #fff;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+}
+
+
+
+
+.about-content {
+  max-width: 720px;
+  padding-right: 60px;
+
+  position: relative;
+  z-index: 2;
+}
+
+
+
+.about-label {
+  display: block;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  letter-spacing: 3px;
+
+  color: #333;
+
+  margin-bottom: 20px;
+}
+
+
+
+.about-content h2 {
+  font-size: 48px;
+
+  font-weight: 500;
+
+  line-height: 1.15;
+
+  letter-spacing: -1.5px;
+
+  color: #222;
+
+  margin: 0 0 38px;
+}
+
+
+
+.about-content p {
+  max-width: 700px;
+
+  font-size: 16px;
+
+  line-height: 1.6;
+
+  color: #3f3f3f;
+
+  margin: 0 0 28px;
+}
+
+
+.about-image-wrapper {
+  position: relative;
+
+  width: 100%;
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  z-index: 2;
+}
+
+
+.about-image {
+  width: 100%;
+  max-width: 850px;
+
+  height: 670px;
+
+  object-fit: cover;
+
+  display: block;
+
+  border-radius: 16px;
+
+  position: relative;
+
+  z-index: 2;
+
+  transition: transform 0.5s ease;
+}
+
+
+
+@media (max-width: 1000px) {
+
+  .about-section {
+    grid-template-columns: 1fr;
+
+    gap: 60px;
+
+    padding: 70px 6%;
+  }
+
+  .about-content {
+    padding-right: 0;
+
+    max-width: 800px;
+  }
+
+  .about-image-wrapper {
+    justify-content: center;
+  }
+
+  .about-image {
+    height: 550px;
+
+    max-width: 900px;
+  }
+
+  .circle-top {
+    left: 5%;
+  }
+}
+
+
+
+
+@media (max-width: 600px) {
+
+  .about-section {
+    padding: 55px 20px;
+
+    gap: 45px;
+  }
+
+
+  .about-label {
+    font-size: 12px;
+
+    letter-spacing: 2.5px;
+
+    margin-bottom: 15px;
+  }
+
+
+  .about-content h2 {
+    font-size: 38px;
+
+    line-height: 1.15;
+
+    letter-spacing: -0.8px;
+
+    margin-bottom: 28px;
+  }
+
+
+  .about-content p {
+    font-size: 16px;
+
+    line-height: 1.6;
+
+    margin-bottom: 22px;
+  }
+
+
+  .about-image {
+    height: 430px;
+
+    border-radius: 14px;
+  }
+
+
+  .circle-top {
+    width: 100px;
+    height: 100px;
+
+    top: -50px;
+    left: -25px;
+  }
+
+
+  .circle-bottom {
+    width: 100px;
+    height: 100px;
+
+    bottom: -60px;
+    left: -45px;
+  }
+
+}
