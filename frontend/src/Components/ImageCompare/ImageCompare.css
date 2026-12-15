@@ -1,0 +1,263 @@
+.image-compare-section {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  overflow: hidden;
+  padding : 50px
+}
+
+
+.compare-container {
+  position: relative;
+  flex: 1.8;
+  width: 100%;
+  height: 420px;
+  background-color: #f6f6f6;
+  overflow: hidden;
+  user-select: none;
+}
+
+.compare-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center center;
+ display: block;
+}
+
+
+.compare-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+
+
+.image-compare-section.reverse {
+  flex-direction: row-reverse;
+}
+
+
+
+
+.compare-line {
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
+  width: 2px;
+
+  background: #ffffff;
+
+  transform: translateX(-50%);
+
+  pointer-events: none;
+
+  z-index: 5;
+}
+
+
+.compare-handle {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: 44px;
+  height: 44px;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  color: #111111;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  font-size: 18px;
+  font-weight: 600;
+
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+
+  z-index: 6;
+}
+
+
+
+.compare-range {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  opacity: 0;
+
+  cursor: ew-resize;
+
+  margin: 0;
+
+  z-index: 10;
+}
+
+
+
+.compare-content {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: flex-start;
+
+  padding: 60px 56px;
+
+  background-color: #ffffff;
+
+  box-sizing: border-box;
+}
+
+
+
+.compare-text-box {
+  width: 100%;
+  max-width: 340px;
+
+  text-align: left;
+}
+
+
+
+.compare-content h2 {
+  margin: 0 0 18px;
+
+  font-size: 26px;
+
+  line-height: 1.3;
+
+  font-weight: 400;
+
+  color: #111111;
+}
+
+
+
+
+.compare-content p {
+  margin: 0 0 28px;
+
+  font-size: 14px;
+
+  line-height: 1.65;
+
+  color: #555555;
+}
+
+
+
+.shop-btn {
+  padding: 14px 26px;
+
+  border: none;
+
+  background: #242424;
+
+  color: #ffffff;
+
+  font-size: 12px;
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transition: background-color 0.25s ease;
+}
+
+.shop-btn:hover {
+  background: #000000;
+}
+
+
+
+
+@media (max-width: 900px) {
+
+  .image-compare-section {
+    flex-direction: column;
+  }
+
+  .image-compare-section.reverse {
+    flex-direction: column;
+  }
+
+  .compare-container {
+    width: 100%;
+    height: 480px;
+
+    flex: none;
+  }
+
+  .compare-content {
+    width: 100%;
+
+    padding: 40px 24px;
+
+    align-items: center;
+  }
+
+  .compare-text-box {
+    max-width: 480px;
+
+    text-align: center;
+  }
+}
+
+
+
+@media (max-width: 600px) {
+
+  .compare-container {
+    height: 360px;
+  }
+
+  .compare-content {
+    padding: 35px 20px;
+  }
+
+  .compare-content h2 {
+    font-size: 23px;
+  }
+
+  .compare-content p {
+    font-size: 13px;
+  }
+
+  .compare-handle {
+    width: 40px;
+    height: 40px;
+  }
+}

@@ -92,19 +92,14 @@
 .about-image {
   width: 100%;
   max-width: 850px;
-
   height: 670px;
-
   object-fit: cover;
-
   display: block;
 
   border-radius: 16px;
 
   position: relative;
-
   z-index: 2;
-
   transition: transform 0.5s ease;
 }
 
@@ -116,10 +111,8 @@
     grid-template-columns: 1fr;
 
     gap: 60px;
-
     padding: 70px 6%;
   }
-
   .about-content {
     padding-right: 0;
 
@@ -155,9 +148,7 @@
 
   .about-label {
     font-size: 12px;
-
     letter-spacing: 2.5px;
-
     margin-bottom: 15px;
   }
 
@@ -166,16 +157,13 @@
     font-size: 38px;
 
     line-height: 1.15;
-
     letter-spacing: -0.8px;
-
     margin-bottom: 28px;
   }
 
 
   .about-content p {
     font-size: 16px;
-
     line-height: 1.6;
 
     margin-bottom: 22px;

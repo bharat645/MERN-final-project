@@ -1,0 +1,162 @@
+.brand-story {
+  width: 100%;
+  background-color: #ffffff;
+  color: #111111;
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  padding: 60px 0 80px;
+  overflow-x: hidden;
+}
+
+.brand-story h2 {
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 16px 0;
+  color: #1a1a1a;
+}
+
+.brand-story p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #4a4a4a;
+  margin: 0;
+}
+
+.story-intro {
+  max-width: 720px;
+  margin-left: 18%;
+  padding: 0 24px 48px;
+}
+
+.story-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 64px;
+}
+
+.story-media-wrapper {
+  position: relative;
+  flex: 0 0 50%;
+  z-index: 1;
+}
+
+.story-media-wrapper img {
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+.frame-right::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 0;
+  right: -22px;
+  bottom: -22px;
+  border-top: 1px solid #222222;
+  border-right: 1px solid #222222;
+  border-bottom: 1px solid #222222;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.frame-left::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: -22px;
+  right: 0;
+  bottom: -22px;
+  border-top: 1px solid #222222;
+  border-left: 1px solid #222222;
+  border-bottom: 1px solid #222222;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.story-text {
+  flex: 1;
+  padding: 40px 80px;
+  box-sizing: border-box;
+}
+
+.story-text .sub-note {
+  margin-top: 18px;
+  color: #222222;
+}
+
+.story-cta {
+  max-width: 760px;
+  margin: 72px auto 0;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.story-cta .cta-tagline {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #666666;
+}
+
+.shop-btn {
+  display: inline-block;
+  margin-top: 26px;
+  padding: 13px 32px;
+  background-color: #181818;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease;
+}
+
+.shop-btn:hover {
+  background-color: #383838;
+}
+
+@media (max-width: 768px) {
+  .story-intro {
+    margin-left: 0;
+  }
+
+  .story-row {
+    flex-direction: column;
+    margin-bottom: 40px;
+  }
+
+  .reverse-mobile {
+    flex-direction: column-reverse;
+  }
+
+  .story-media-wrapper {
+    width: calc(100% - 20px);
+  }
+
+  .story-media-wrapper img {
+    height: 320px;
+  }
+
+  .frame-right::after {
+    right: -12px;
+    bottom: -12px;
+    top: 12px;
+  }
+
+  .frame-left::after {
+    left: -12px;
+    bottom: -12px;
+    top: 12px;
+  }
+
+  .story-text {
+    padding: 36px 24px 16px;
+  }
+}

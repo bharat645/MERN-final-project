@@ -41,20 +41,18 @@ const Footer = () => {
           </ul>
         </div>
 
-        {/* Column 4: Social Media */}
         <div className="footer-col social-col">
           <h4 className="footer-heading">FOLLOW US</h4>
           <div className="social-icons">
-            <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook">
+            <a href="#" target="_blank" rel="noreferrer" aria-label="Facebook">
               
             </a>
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <a href="#" target="_blank" rel="noreferrer" aria-label="Instagram">
             </a>
           </div>
         </div>
       </div>
 
-      {/* Bottom Copyright */}
       <div className="footer-bottom">
         <p>© 2026 RAFTAAR Powered by Shopify</p>
       </div>

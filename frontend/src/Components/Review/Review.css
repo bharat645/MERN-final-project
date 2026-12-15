@@ -1,0 +1,193 @@
+.review-section {
+  width: 100%;
+  padding: 35px 8%;
+}
+
+.review-section h2 {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 400;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+.review-container {
+  width: 100%;
+  min-height: 610px;
+  display: flex;
+  border: 1px solid #ddd;
+}
+
+
+.review-content {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 38px;
+  color: #333;
+}
+
+.review-stars {
+  color: #f5cd48;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.review-content span {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 15px;
+}
+
+.review-content h3 {
+  font-size: 19px;
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+.review-content p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.review-product {
+  font-size: 12px;
+}
+
+.review-product a {
+  color: #333;
+}
+
+
+.review-gallery {
+  width: 50%;
+  background: #f1f1f1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.review-main-image {
+  width: 75%;
+  height: 480px;
+  object-fit: contain;
+}
+
+
+.review-arrows {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: flex;
+  gap: 10px;
+  z-index: 2;
+}
+
+.review-arrows button {
+  width: 48px;
+  height: 48px;
+  border: none;
+  background: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+
+.review-thumbnails {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.review-thumbnails img {
+  width: 125px;
+  height: 142px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid #ddd;
+  cursor: pointer;
+}
+
+.review-thumbnails img.selected {
+  border: 2px solid #c5aa60;
+}
+
+
+@media (max-width: 768px) {
+
+  .review-section {
+    padding: 30px 4%;
+  }
+
+  .review-container {
+    flex-direction: column;
+  }
+
+  .review-content,
+  .review-gallery {
+    width: 100%;
+  }
+
+  .review-content {
+    min-height: 350px;
+    padding: 25px;
+  }
+
+  .review-gallery {
+    min-height: 500px;
+  }
+
+  .review-main-image {
+    height: 350px;
+  }
+
+  .review-thumbnails img {
+    width: 90px;
+    height: 100px;
+  }
+
+}
+
+
+@media (max-width: 480px) {
+
+  .review-section h2 {
+    font-size: 21px;
+  }
+
+  .review-content {
+    min-height: 320px;
+    padding: 20px;
+  }
+
+  .review-content p {
+    font-size: 13px;
+  }
+
+  .review-gallery {
+    min-height: 400px;
+  }
+
+  .review-main-image {
+    height: 280px;
+    width: 85%;
+  }
+
+  .review-thumbnails img {
+    width: 75px;
+    height: 85px;
+  }
+
+  .review-arrows button {
+    width: 36px;
+    height: 36px;
+  }
+
+}

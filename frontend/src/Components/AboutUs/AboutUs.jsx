@@ -29,7 +29,7 @@ const About = () => {
         </p>
 
         <p>
-          RAFTAAR is more than clothing. It’s a connection to home, a
+          RAFTAAR is more than clothing. Its a connection to home, a
           celebration of heritage, and a reminder that no matter how far we
           go, our roots travel with us.
         </p>
@@ -37,7 +37,6 @@ const About = () => {
 
 
       <div className="about-image-wrapper">
-
 
         <img
           src={Aboutimg}

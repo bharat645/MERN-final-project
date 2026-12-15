@@ -1,50 +1,58 @@
 
 import React from "react";
-import Look from "../../assets/look.png";
 import "./ShopTheLook.css";
 
-const ShopTheLook = () => {
+const ShopTheLook = ({
+  image,
+  title = "Every Detail Matters",
+  description,
+  highlights = [],
+  buttonText = "MORE DETAILS",
+  onButtonClick,
+  imagePosition = "left",
+  sectionTitle = "SHOP THE LOOK",
+}) => {
   return (
     <section className="shop-look">
 
-      <h2>SHOP THE LOOK</h2>
+      {sectionTitle && <h2>{sectionTitle}</h2>}
 
-      <div className="shop-look-content">
+      <div className={`shop-look-content image-${imagePosition}`}>
 
         <div className="look-image">
-          <img src={Look} alt="Shop the look" />
+          <img src={image} alt={title} />
         </div>
 
-
         <div className="look-info">
+          <h3>{title}</h3>
 
-          <h3>Every Detail Matters</h3>
+          <p>{description}</p>
 
-          <p>
-            Build your everyday wardrobe with Raftaar's signature streetwear.
-            Featuring premium oversized T-shirts and heavyweight hoodies,
-            each piece is crafted from high-quality fabrics with modern
-            silhouettes and exclusive designs that combine comfort,
-            confidence, and timeless style.
-          </p>
+          {highlights.length > 0 && (
+            <>
+              <h4>Highlights</h4>
 
-          <h4>Highlights</h4>
+              <ul>
+                {highlights.map((item, index) => (
+                  <li key={index}>✓ {item}</li>
+                ))}
+              </ul>
+            </>
+          )}
 
-          <ul>
-            <li>Premium Cotton Fabrics</li>
-            <li>Oversized & Relaxed Fits</li>
-            <li>Exclusive Graphic Artwork</li>
-            <li>Designed for Everyday Wear</li>
-          </ul>
-
-          <button className="details-btn">
-            MORE DETAILS
-          </button>
+          {buttonText && (
+            <button
+              type="button"
+              className="details-btn"
+              onClick={onButtonClick}
+            >
+              {buttonText}
+            </button>
+          )}
 
         </div>
 
       </div>
-
     </section>
   );
 };
