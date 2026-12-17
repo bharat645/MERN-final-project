@@ -1,7 +1,7 @@
 import React from 'react';
 import './Footer.css';
 import logo from "../../assets/logo.png"
-
+import { FaInstagram, FaFacebookF } from "react-icons/fa";
 const Footer = () => {
   return (
     <footer className="footer">
@@ -43,13 +43,15 @@ const Footer = () => {
 
         <div className="footer-col social-col">
           <h4 className="footer-heading">FOLLOW US</h4>
-          <div className="social-icons">
-            <a href="#" target="_blank" rel="noreferrer" aria-label="Facebook">
-              
-            </a>
-            <a href="#" target="_blank" rel="noreferrer" aria-label="Instagram">
-            </a>
-          </div>
+        <div className="social-icons">
+  <a href="#" target="_blank" rel="noreferrer" aria-label="Facebook">
+    <FaFacebookF />
+  </a>
+
+  <a href="#" target="_blank" rel="noreferrer" aria-label="Instagram">
+    <FaInstagram />
+  </a>
+</div>
         </div>
       </div>
 

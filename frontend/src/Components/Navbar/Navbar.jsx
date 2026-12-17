@@ -1,7 +1,6 @@
 
 import React, { useState } from "react";
 import "./Navbar.css";
-
 import logoicon from "../../assets/logo.png";
 
 import { FaRegUser, FaShoppingBag } from "react-icons/fa";

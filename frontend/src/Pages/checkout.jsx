@@ -122,10 +122,8 @@ const Checkout = ({ cartItems = [], setCartItems }) => {
       <form onSubmit={handleOrder} className="checkout-layout">
 
         <div className="checkout-left">
-
-          {/* CART PRODUCTS */}
           <section className="checkout-card">
-            <h2>🛒 Your Order Items</h2>
+            <h2> Your Order Items</h2>
 
             {cartItems.map((item) => (
               <div className="checkout-product" key={item.id}>
@@ -144,9 +142,8 @@ const Checkout = ({ cartItems = [], setCartItems }) => {
             ))}
           </section>
 
-          {/* DELIVERY ADDRESS */}
           <section className="checkout-card">
-            <h2>📍 Delivery Address</h2>
+            <h2> Delivery Address</h2>
 
             <div className="checkout-fields">
               <div className="checkout-field">
@@ -186,9 +183,8 @@ const Checkout = ({ cartItems = [], setCartItems }) => {
             </div>
           </section>
 
-          {/* BILLING ADDRESS */}
           <section className="checkout-card">
-            <h2>📄 Billing Address</h2>
+            <h2> Billing Address</h2>
 
             <label className="billing-check">
               <input
@@ -234,7 +230,6 @@ const Checkout = ({ cartItems = [], setCartItems }) => {
             )}
           </section>
 
-          {/* PAYMENT */}
           <section className="checkout-card">
             <h2>💳 Payment Method</h2>
 
@@ -306,10 +301,9 @@ const Checkout = ({ cartItems = [], setCartItems }) => {
 
         </div>
 
-        {/* ORDER SUMMARY */}
         <aside className="checkout-right">
           <section className="checkout-card order-summary">
-            <h2>📄 Order Summary</h2>
+            <h2> Order Summary</h2>
 
             {cartItems.map((item) => (
               <div className="summary-product" key={item.id}>
@@ -325,7 +319,7 @@ const Checkout = ({ cartItems = [], setCartItems }) => {
             ))}
 
             <div className="coupon-box">
-              <h3>🏷️ Have a Coupon Code?</h3>
+              <h3> Have a Coupon Code?</h3>
               <div className="coupon-input">
                 <input
                   value={coupon}
@@ -358,7 +352,7 @@ const Checkout = ({ cartItems = [], setCartItems }) => {
             </div>
 
             <button type="submit" className="place-order-btn">
-              🔒 PLACE ORDER →
+              PLACE ORDER →
             </button>
 
             <p className="terms-text">
