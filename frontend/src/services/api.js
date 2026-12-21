@@ -1,5 +1,5 @@
 
-const API_URL = "https://mern-final-project-l6t8.onrender.com";
+const API_URL = "https://mern-final-project-l6t8.onrender.com/api";
 
 export const getProducts = async () => {
   try {
