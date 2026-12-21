@@ -53,7 +53,7 @@ function Home() {
         description="From the minimalist front to the bold statement back, every detail is designed with purpose. Crafted using premium materials and contemporary styling."
         buttonText="SHOP NOW"
         reverse={true}
-        productId={5}
+        productId="6b24f9f398634a390c0e5250"
       />
 
       <ShopTheLook

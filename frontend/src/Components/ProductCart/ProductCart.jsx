@@ -7,9 +7,9 @@ const ProductCard = ({ product }) => {
     <div className="product-card">
 
       <div className="product-image">
-        {product.status && (
+        {Number(product.stock) <= 0 && (
           <span className="sold-badge">
-            {product.status}
+            Sold Out
           </span>
         )}
 
@@ -38,7 +38,7 @@ const ProductCard = ({ product }) => {
 
         <div className="product-actions">
           <Link
-            to={`/products/${product.id}`}
+            to={`/products/${product._id || product.id}`}
             className="view-product"
           >
             View Product

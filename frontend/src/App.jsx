@@ -7,6 +7,7 @@ import Footer from "./Components/Footer/Footer";
 import Navbar from "./Components/Navbar/Navbar";
 import Cart from "./Components/Cart/cart";
 import LoginPopup from "./Pages/Login";
+import Profile from "./Components/Profile/Profile";
 
 import {
   BrowserRouter,
@@ -22,7 +23,9 @@ import Shop from "./Pages/Shop";
 import AllProduct from "./Components/AllProduct/AllProduct";
 import ProductDetail from "./Pages/ProductDetail";
 import Checkout from "./Pages/checkout";
-
+import MyOrders from "./Pages/MyOrders.jsx";
+import AdminPanel from "./Pages/Adminpanal.jsx";
+import NotFound from "./Pages/NotFound";
 function AppContent() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [cartItems, setCartItems] = useState([]);
@@ -30,8 +33,8 @@ function AppContent() {
 
   const location = useLocation();
   const isCheckout = location.pathname === "/checkout";
+  const isAdmin = location.pathname === "/admin";
 
-  // Add Product To Cart
   const handleAddToCart = (product) => {
     setCartItems((prevItems) => {
       const existingProduct = prevItems.find(
@@ -50,15 +53,14 @@ function AppContent() {
         ...prevItems,
         {
           ...product,
-          quantity: 1,
-        },
+          quantity: 1
+        }
       ];
     });
 
     setIsCartOpen(true);
   };
 
-  // Total Cart Quantity
   const cartCount = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
@@ -66,7 +68,7 @@ function AppContent() {
 
   return (
     <>
-      {!isCheckout && (
+      {!isCheckout && !isAdmin && (
         <>
           <AnnouncementBar />
 
@@ -80,19 +82,17 @@ function AppContent() {
 
       <Routes>
         <Route path="/" element={<Home />} />
-
         <Route path="/shop" element={<Shop />} />
-
         <Route path="/about" element={<About />} />
-
         <Route path="/contact" element={<Contact />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/myorders" element={<MyOrders />} />
+
+        <Route path="/admin" element={<AdminPanel />} />
 
         <Route path="/allproducts" element={<AllProduct />} />
-
         <Route path="/bags" element={<AllProduct />} />
-
         <Route path="/hoodies" element={<AllProduct />} />
-
         <Route path="/tees" element={<AllProduct />} />
 
         <Route
@@ -102,7 +102,6 @@ function AppContent() {
           }
         />
 
-        {/* Checkout Page */}
         <Route
           path="/checkout"
           element={
@@ -112,19 +111,20 @@ function AppContent() {
             />
           }
         />
+        <Route path="*" element={<NotFound />} />
       </Routes>
 
-      <Footer />
+      {!isAdmin && <Footer />}
 
-      {/* Cart Drawer */}
-      <Cart
-        isOpen={isCartOpen}
-        onClose={() => setIsCartOpen(false)}
-        cartItems={cartItems}
-        setCartItems={setCartItems}
-      />
+      {!isAdmin && (
+        <Cart
+          isOpen={isCartOpen}
+          onClose={() => setIsCartOpen(false)}
+          cartItems={cartItems}
+          setCartItems={setCartItems}
+        />
+      )}
 
-      {/* Login Popup */}
       {showLogin && (
         <LoginPopup
           onClose={() => setShowLogin(false)}

@@ -13,14 +13,11 @@
   justify-content: space-between;
   padding: 0 60px;
   background-color: #fff;
-
   position: sticky;
   top: 0;
   z-index: 999;
-
   border-bottom: 1px solid #ddd;
 }
-
 
 .navbar-menu ul {
   display: flex;
@@ -54,7 +51,6 @@
   background-color: #222;
 }
 
-
 .navbar-log {
   position: absolute;
   left: 50%;
@@ -68,11 +64,11 @@
   object-fit: contain;
 }
 
-
 .navbar-cart-profile {
   display: flex;
   align-items: center;
   gap: 25px;
+  position: relative;
 }
 
 .navbar-profile {
@@ -88,8 +84,8 @@
   align-items: center;
 }
 
-
-.navbar-cart-btn ,.navbar-profile-btn{
+.navbar-cart-btn,
+.navbar-profile-btn {
   position: relative;
   background: transparent;
   border: none;
@@ -101,13 +97,115 @@
 }
 
 .navbar-profile svg,
-.navbar-cart-btn svg {
+.navbar-cart-btn svg,
+.navbar-profile-btn svg {
   width: 23px;
   height: 23px;
   color: #222;
   stroke-width: 1.5;
 }
 
+/* Logged-in User Avatar */
+.navbar-profile-btn.logged-in {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+/* Account Popup */
+.account-popup {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 450px;
+  max-width: calc(100vw - 30px);
+  background: #fff;
+  padding: 25px 20px 20px;
+  border-radius: 25px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  z-index: 9999;
+  color: #111;
+}
+
+.account-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.account-popup-header h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+  text-transform: none;
+}
+
+.account-close {
+  width: 40px;
+  height: 40px;
+  background: #f1f1f1;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.account-close svg {
+  width: 17px;
+  height: 17px;
+  color: #111;
+}
+
+.account-email {
+  font-size: 18px;
+  color: #777;
+  margin: 8px 0 20px;
+  overflow-wrap: anywhere;
+}
+
+.account-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.account-action-btn {
+  flex: 1;
+  height: 60px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 16px;
+  color: #222;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.account-action-btn svg {
+  width: 17px;
+  height: 17px;
+  color: #222;
+}
+
+.account-action-btn:hover {
+  background: #f7f7f7;
+  border-color: #aaa;
+}
 
 .cart-count {
   position: absolute;
@@ -125,49 +223,102 @@
   justify-content: center;
 }
 
-
-.menubtn {
+.menubtn,
+.mobile-menu-close,
+.mobile-menu-backdrop,
+.mobile-featured {
   display: none;
 }
 
-
+/* Tablet and Mobile */
 @media (max-width: 768px) {
-
   .navbar {
     height: 90px;
-    padding: 0 15px;
+    padding: 0 20px;
+  }
+
+  .menubtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    font-size: 20px;
+    cursor: pointer;
+    color: #222;
   }
 
   .navbar-menu {
-    display: none;
-    position: absolute;
-    top: 100%;
+    display: block;
+    position: fixed;
+    top: 0;
     left: 0;
-    width: 70%;
+    width: 90%;
+    max-width: 380px;
+    height: 100dvh;
     background: #fff;
-    z-index: 100;
+    z-index: 1001;
     padding: 20px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 0.35s ease;
   }
 
   .navbar-menu.show-menu {
+    transform: translateX(0);
+  }
+
+  .mobile-menu-backdrop {
     display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1000;
+  }
+
+  .mobile-menu-close {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    height: 45px;
+    margin-bottom: 20px;
+  }
+
+  .mobile-menu-close button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #222;
   }
 
   .navbar-menu ul {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 20px;
+    align-items: stretch;
+    gap: 0;
     list-style: none;
   }
 
-  .menubtn {
-    display: block;
-    border: none;
-    background: transparent;
-    font-size: 15px;
-    cursor: pointer;
+  .navbar-menu li {
+    width: 100%;
+    padding: 17px 0;
+    border-top: 1px solid #ddd;
+    font-size: 16px;
+    font-weight: 400;
+    text-transform: none;
+    color: #333;
+  }
+
+  .navbar-menu li:last-child {
+    border-bottom: 1px solid #ddd;
+  }
+
+  .navbar-menu li.active::after {
+    display: none;
   }
 
   .navbar-log img {
@@ -175,22 +326,45 @@
     height: 70px;
   }
 
+  .navbar-cart-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
   .navbar-profile {
     gap: 12px;
   }
 
-  .navbar-profile svg,
+  .navbar-profile-btn svg,
   .navbar-cart-btn svg {
     width: 21px;
     height: 21px;
   }
+
+  .mobile-featured {
+    display: block;
+    width: 100%;
+    margin-top: 30px;
+  }
+
+  .mobile-featured h3 {
+    font-size: 18px;
+    font-weight: 400;
+    color: #333;
+    margin-bottom: 18px;
+    text-transform: none;
+  }
+
+  .mobile-featured .product-section {
+    width: 100%;
+  }
 }
 
 @media (max-width: 480px) {
-
   .navbar {
     height: 80px;
-    padding: 0 12px;
+    padding: 0 15px;
   }
 
   .navbar-log img {
@@ -198,9 +372,45 @@
     height: 60px;
   }
 
-  .navbar-profile svg,
+  .navbar-cart-profile {
+    gap: 12px;
+  }
+
+  .navbar-profile {
+    gap: 10px;
+  }
+
+  .navbar-profile-btn svg,
   .navbar-cart-btn svg {
-    width: 20px;
-    height: 20px;
+    width: 19px;
+    height: 19px;
+  }
+
+  .navbar-menu {
+    width: 92%;
+    padding: 20px;
+  }
+
+  /* Account Popup Mobile */
+  .account-popup {
+    width: calc(100vw - 30px);
+    max-width: 450px;
+    right: -5px;
+    padding: 22px 17px 18px;
+    border-radius: 25px;
+  }
+
+  .account-popup-header h3 {
+    font-size: 22px;
+  }
+
+  .account-email {
+    font-size: 15px;
+  }
+
+  .account-action-btn {
+    height: 55px;
+    font-size: 14px;
+    gap: 8px;
   }
 }

@@ -1,6 +1,6 @@
 
-import React, { useRef, useState } from "react";
-import { products } from "../../Data/Product";
+import React, { useEffect, useRef, useState } from "react";
+import { getProducts } from "../../services/api";
 import ProductCard from "./ProductCart";
 import "./ProductSection.css";
 
@@ -10,11 +10,35 @@ const ProductSection = ({
 }) => {
   const rowRef = useRef(null);
 
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
   const [activeDrawer, setActiveDrawer] = useState("");
   const [availability, setAvailability] = useState("all");
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [sortBy, setSortBy] = useState("featured");
+
+  // Fetch products from MongoDB
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const data = await getProducts();
+        setProducts(data || []);
+      } catch (err) {
+        setError("Unable to load products. Please try again.");
+        console.error("Product Fetch Error:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProducts();
+  }, []);
 
   // Category matching
   const categoryMap = {
@@ -24,12 +48,14 @@ const ProductSection = ({
     tshirts: "t-shirt",
     "t-shirts": "t-shirt",
     bags: "bag",
+    bag: "bag",
   };
 
   const selectedCategory =
-    categoryMap[category.toLowerCase()] || category.toLowerCase();
+    categoryMap[category.toLowerCase()] ||
+    category.toLowerCase();
 
-  // Filter products
+  // Filter active products
   let filteredProducts = products.filter((product) => {
     const productCategory = product.category?.toLowerCase();
 
@@ -37,9 +63,10 @@ const ProductSection = ({
       selectedCategory === "all" ||
       productCategory === selectedCategory;
 
-    const inStock =
-      product.status?.toLowerCase() === "in stock" &&
-      Number(product.stock) > 0;
+    const isActive =
+      product.status?.toLowerCase() === "active";
+
+    const inStock = Number(product.stock) > 0;
 
     const matchesAvailability =
       availability === "all" ||
@@ -47,12 +74,15 @@ const ProductSection = ({
       (availability === "out" && !inStock);
 
     const matchesMin =
-      minPrice === "" || product.price >= Number(minPrice);
+      minPrice === "" ||
+      Number(product.price) >= Number(minPrice);
 
     const matchesMax =
-      maxPrice === "" || product.price <= Number(maxPrice);
+      maxPrice === "" ||
+      Number(product.price) <= Number(maxPrice);
 
     return (
+      isActive &&
       matchesCategory &&
       matchesAvailability &&
       matchesMin &&
@@ -62,13 +92,13 @@ const ProductSection = ({
 
   // Sort products
   const sortFunctions = {
-    featured: (a, b) => a.id - b.id,
-    relevant: (a, b) => a.id - b.id,
-    bestseller: (a, b) => b.reviews - a.reviews,
+    featured: (a, b) => 0,
+    relevant: (a, b) => 0,
+    bestseller: (a, b) => 0,
     az: (a, b) => a.name.localeCompare(b.name),
     za: (a, b) => b.name.localeCompare(a.name),
-    low: (a, b) => a.price - b.price,
-    high: (a, b) => b.price - a.price,
+    low: (a, b) => Number(a.price) - Number(b.price),
+    high: (a, b) => Number(b.price) - Number(a.price),
   };
 
   filteredProducts = [...filteredProducts].sort(
@@ -85,6 +115,7 @@ const ProductSection = ({
     { value: "high", label: "Price, high to low" },
   ];
 
+  // Horizontal scroll
   const handleScroll = (direction) => {
     if (rowRef.current) {
       rowRef.current.scrollBy({
@@ -94,6 +125,7 @@ const ProductSection = ({
     }
   };
 
+  // Clear filters
   const clearFilters = () => {
     setAvailability("all");
     setMinPrice("");
@@ -200,7 +232,7 @@ const ProductSection = ({
             <div className="filter-group">
               <h4>Price</h4>
               <p className="price-description">
-                The highest price is $129
+                Filter products by price
               </p>
 
               <div className="price-inputs">
@@ -272,10 +304,18 @@ const ProductSection = ({
             layout === "row" ? "product-row" : "product-grid"
           }
         >
-          {filteredProducts.length > 0 ? (
+          {loading ? (
+            <p className="no-products">
+              Loading products...
+            </p>
+          ) : error ? (
+            <p className="no-products">
+              {error}
+            </p>
+          ) : filteredProducts.length > 0 ? (
             filteredProducts.map((product) => (
               <ProductCard
-                key={product.id}
+                key={product._id || product.id}
                 product={product}
               />
             ))

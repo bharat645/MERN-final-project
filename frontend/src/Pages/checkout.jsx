@@ -1,6 +1,7 @@
 
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { createOrder } from "../services/api";
 import "./Checkout.css";
 
 const Checkout = ({ cartItems = [], setCartItems }) => {
@@ -10,6 +11,7 @@ const Checkout = ({ cartItems = [], setCartItems }) => {
   const [payment, setPayment] = useState("cod");
   const [coupon, setCoupon] = useState("");
   const [discount, setDiscount] = useState(0);
+  const [loading, setLoading] = useState(false);
 
   const [form, setForm] = useState({
     name: "",
@@ -32,7 +34,7 @@ const Checkout = ({ cartItems = [], setCartItems }) => {
   });
 
   const subtotal = cartItems.reduce(
-    (total, item) => total + item.price * item.quantity,
+    (total, item) => total + Number(item.price) * item.quantity,
     0
   );
 
@@ -53,7 +55,7 @@ const Checkout = ({ cartItems = [], setCartItems }) => {
     }
   };
 
-  const handleOrder = (e) => {
+  const handleOrder = async (e) => {
     e.preventDefault();
 
     if (!cartItems.length) {
@@ -61,26 +63,75 @@ const Checkout = ({ cartItems = [], setCartItems }) => {
       return;
     }
 
-    if (payment === "card" || payment === "debit") {
-      if (!form.cardNumber || !form.expiry || !form.cvv) {
-        alert("Please fill card details");
-        return;
-      }
+    if (!localStorage.getItem("token")) {
+      alert("Please login before placing an order.");
+      navigate("/");
+      return;
     }
 
-    if (payment === "upi" && !form.upiId) {
+    if (payment === "upi" && !form.upiId.trim()) {
       alert("Please enter your UPI ID");
       return;
     }
 
-    alert("Checkout UI completed! Connect a payment gateway to process payment.");
+    if (
+      (payment === "card" || payment === "debit") &&
+      (!form.cardNumber || !form.expiry || !form.cvv)
+    ) {
+      alert("Please fill card details");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const orderData = {
+        orderItems: cartItems.map((item) => ({
+          product: item._id || item.id,
+          name: item.name,
+          image: item.image,
+          price: Number(item.price),
+          quantity: Number(item.quantity)
+        })),
+
+        shippingAddress: {
+          name: form.name,
+          phone: form.phone,
+          email: form.email,
+          address: form.address,
+          city: form.city,
+          state: form.state,
+          pincode: form.pincode
+        },
+
+        paymentMethod: payment,
+        itemsPrice: subtotal,
+        shippingPrice: shipping,
+        discount: discount,
+        totalPrice: total
+      };
+
+      await createOrder(orderData);
+
+      alert("Your order has been placed successfully!");
+
+      setCartItems([]);
+      navigate("/myorders");
+
+    } catch (error) {
+      alert(error.message || "Something went wrong while placing your order.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (cartItems.length === 0) {
     return (
       <div className="checkout-empty">
         <h2>Your Cart is Empty</h2>
-        <button onClick={() => navigate("/shop")}>Continue Shopping</button>
+        <button onClick={() => navigate("/shop")}>
+          Continue Shopping
+        </button>
       </div>
     );
   }
@@ -102,17 +153,23 @@ const Checkout = ({ cartItems = [], setCartItems }) => {
           <span>✓</span>
           <p>Cart</p>
         </div>
+
         <div className="progress-line"></div>
+
         <div className="progress-step active">
           <span>2</span>
           <p>Address</p>
         </div>
+
         <div className="progress-line"></div>
+
         <div className="progress-step">
           <span>3</span>
           <p>Payment</p>
         </div>
+
         <div className="progress-line"></div>
+
         <div className="progress-step">
           <span>4</span>
           <p>Confirmation</p>
@@ -122,11 +179,12 @@ const Checkout = ({ cartItems = [], setCartItems }) => {
       <form onSubmit={handleOrder} className="checkout-layout">
 
         <div className="checkout-left">
+
           <section className="checkout-card">
-            <h2> Your Order Items</h2>
+            <h2>Your Order Items</h2>
 
             {cartItems.map((item) => (
-              <div className="checkout-product" key={item.id}>
+              <div className="checkout-product" key={item._id || item.id}>
                 <img src={item.image} alt={item.name} />
 
                 <div className="checkout-product-info">
@@ -143,48 +201,95 @@ const Checkout = ({ cartItems = [], setCartItems }) => {
           </section>
 
           <section className="checkout-card">
-            <h2> Delivery Address</h2>
+            <h2>Delivery Address</h2>
 
             <div className="checkout-fields">
+
               <div className="checkout-field">
                 <label>Full Name *</label>
-                <input name="name" value={form.name} onChange={handleChange} placeholder="Enter your name" required />
+                <input
+                  name="name"
+                  value={form.name}
+                  onChange={handleChange}
+                  placeholder="Enter your name"
+                  required
+                />
               </div>
 
               <div className="checkout-field">
                 <label>Mobile Number *</label>
-                <input name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="Enter mobile number" required />
+                <input
+                  name="phone"
+                  type="tel"
+                  value={form.phone}
+                  onChange={handleChange}
+                  placeholder="Enter mobile number"
+                  required
+                />
               </div>
 
               <div className="checkout-field">
                 <label>Email Address *</label>
-                <input name="email" type="email" value={form.email} onChange={handleChange} placeholder="Enter email" required />
+                <input
+                  name="email"
+                  type="email"
+                  value={form.email}
+                  onChange={handleChange}
+                  placeholder="Enter email"
+                  required
+                />
               </div>
 
               <div className="checkout-field">
                 <label>Address *</label>
-                <input name="address" value={form.address} onChange={handleChange} placeholder="House / Street Address" required />
+                <input
+                  name="address"
+                  value={form.address}
+                  onChange={handleChange}
+                  placeholder="House / Street Address"
+                  required
+                />
               </div>
 
               <div className="checkout-field">
                 <label>City *</label>
-                <input name="city" value={form.city} onChange={handleChange} placeholder="Enter city" required />
+                <input
+                  name="city"
+                  value={form.city}
+                  onChange={handleChange}
+                  placeholder="Enter city"
+                  required
+                />
               </div>
 
               <div className="checkout-field">
                 <label>State *</label>
-                <input name="state" value={form.state} onChange={handleChange} placeholder="Enter state" required />
+                <input
+                  name="state"
+                  value={form.state}
+                  onChange={handleChange}
+                  placeholder="Enter state"
+                  required
+                />
               </div>
 
               <div className="checkout-field">
                 <label>PIN Code *</label>
-                <input name="pincode" value={form.pincode} onChange={handleChange} placeholder="Enter PIN code" maxLength="6" required />
+                <input
+                  name="pincode"
+                  value={form.pincode}
+                  onChange={handleChange}
+                  placeholder="Enter PIN code"
+                  maxLength="6"
+                  required
+                />
               </div>
+
             </div>
           </section>
 
           <section className="checkout-card">
-            <h2> Billing Address</h2>
+            <h2>Billing Address</h2>
 
             <label className="billing-check">
               <input
@@ -197,35 +302,68 @@ const Checkout = ({ cartItems = [], setCartItems }) => {
 
             {!sameAddress && (
               <div className="checkout-fields billing-fields">
+
                 <div className="checkout-field">
                   <label>Billing Name *</label>
-                  <input name="billingName" value={form.billingName} onChange={handleChange} required />
+                  <input
+                    name="billingName"
+                    value={form.billingName}
+                    onChange={handleChange}
+                    required
+                  />
                 </div>
 
                 <div className="checkout-field">
                   <label>Mobile Number *</label>
-                  <input name="billingPhone" value={form.billingPhone} onChange={handleChange} required />
+                  <input
+                    name="billingPhone"
+                    value={form.billingPhone}
+                    onChange={handleChange}
+                    required
+                  />
                 </div>
 
                 <div className="checkout-field full-field">
                   <label>Billing Address *</label>
-                  <input name="billingAddress" value={form.billingAddress} onChange={handleChange} required />
+                  <input
+                    name="billingAddress"
+                    value={form.billingAddress}
+                    onChange={handleChange}
+                    required
+                  />
                 </div>
 
                 <div className="checkout-field">
                   <label>City *</label>
-                  <input name="billingCity" value={form.billingCity} onChange={handleChange} required />
+                  <input
+                    name="billingCity"
+                    value={form.billingCity}
+                    onChange={handleChange}
+                    required
+                  />
                 </div>
 
                 <div className="checkout-field">
                   <label>State *</label>
-                  <input name="billingState" value={form.billingState} onChange={handleChange} required />
+                  <input
+                    name="billingState"
+                    value={form.billingState}
+                    onChange={handleChange}
+                    required
+                  />
                 </div>
 
                 <div className="checkout-field">
                   <label>PIN Code *</label>
-                  <input name="billingPincode" value={form.billingPincode} onChange={handleChange} maxLength="6" required />
+                  <input
+                    name="billingPincode"
+                    value={form.billingPincode}
+                    onChange={handleChange}
+                    maxLength="6"
+                    required
+                  />
                 </div>
+
               </div>
             )}
           </section>
@@ -243,7 +381,9 @@ const Checkout = ({ cartItems = [], setCartItems }) => {
               ].map((method) => (
                 <label
                   key={method.id}
-                  className={`payment-option ${payment === method.id ? "selected" : ""}`}
+                  className={`payment-option ${
+                    payment === method.id ? "selected" : ""
+                  }`}
                 >
                   <input
                     type="radio"
@@ -252,6 +392,7 @@ const Checkout = ({ cartItems = [], setCartItems }) => {
                     checked={payment === method.id}
                     onChange={(e) => setPayment(e.target.value)}
                   />
+
                   <span>{method.icon}</span>
                   <strong>{method.label}</strong>
                 </label>
@@ -261,37 +402,68 @@ const Checkout = ({ cartItems = [], setCartItems }) => {
 
             {(payment === "card" || payment === "debit") && (
               <div className="checkout-fields card-fields">
+
                 <div className="checkout-field full-field">
                   <label>Card Number *</label>
-                  <input name="cardNumber" value={form.cardNumber} onChange={handleChange} placeholder="XXXX XXXX XXXX XXXX" required />
+                  <input
+                    name="cardNumber"
+                    value={form.cardNumber}
+                    onChange={handleChange}
+                    placeholder="XXXX XXXX XXXX XXXX"
+                    required
+                  />
                 </div>
 
                 <div className="checkout-field">
                   <label>Expiry Date *</label>
-                  <input name="expiry" value={form.expiry} onChange={handleChange} placeholder="MM/YY" required />
+                  <input
+                    name="expiry"
+                    value={form.expiry}
+                    onChange={handleChange}
+                    placeholder="MM/YY"
+                    required
+                  />
                 </div>
 
                 <div className="checkout-field">
                   <label>CVV *</label>
-                  <input name="cvv" type="password" maxLength="4" value={form.cvv} onChange={handleChange} placeholder="CVV" required />
+                  <input
+                    name="cvv"
+                    type="password"
+                    maxLength="4"
+                    value={form.cvv}
+                    onChange={handleChange}
+                    placeholder="CVV"
+                    required
+                  />
                 </div>
+
               </div>
             )}
 
             {payment === "upi" && (
               <div className="checkout-field upi-field">
                 <label>UPI ID *</label>
-                <input name="upiId" value={form.upiId} onChange={handleChange} placeholder="example@upi" required />
+                <input
+                  name="upiId"
+                  value={form.upiId}
+                  onChange={handleChange}
+                  placeholder="example@upi"
+                  required
+                />
               </div>
             )}
+
           </section>
 
           <div className="checkout-security">
             <span>🛡️</span>
+
             <div>
               <h3>Secure & Safe Checkout</h3>
               <p>Your information is protected with us.</p>
             </div>
+
             <div className="security-features">
               <span>🔒 100% Secure</span>
               <span>🚚 Fast Delivery</span>
@@ -302,11 +474,12 @@ const Checkout = ({ cartItems = [], setCartItems }) => {
         </div>
 
         <aside className="checkout-right">
+
           <section className="checkout-card order-summary">
-            <h2> Order Summary</h2>
+            <h2>Order Summary</h2>
 
             {cartItems.map((item) => (
-              <div className="summary-product" key={item.id}>
+              <div className="summary-product" key={item._id || item.id}>
                 <img src={item.image} alt={item.name} />
 
                 <div>
@@ -314,20 +487,27 @@ const Checkout = ({ cartItems = [], setCartItems }) => {
                   <p>Qty: {item.quantity}</p>
                 </div>
 
-                <strong>${(item.price * item.quantity).toFixed(2)}</strong>
+                <strong>
+                  ${(item.price * item.quantity).toFixed(2)}
+                </strong>
               </div>
             ))}
 
             <div className="coupon-box">
-              <h3> Have a Coupon Code?</h3>
+              <h3>Have a Coupon Code?</h3>
+
               <div className="coupon-input">
                 <input
                   value={coupon}
                   onChange={(e) => setCoupon(e.target.value)}
                   placeholder="Enter coupon code"
                 />
-                <button type="button" onClick={applyCoupon}>Apply</button>
+
+                <button type="button" onClick={applyCoupon}>
+                  Apply
+                </button>
               </div>
+
               <small>Try RAFTAA10 for 10% off</small>
             </div>
 
@@ -351,15 +531,21 @@ const Checkout = ({ cartItems = [], setCartItems }) => {
               <h2>${total.toFixed(2)}</h2>
             </div>
 
-            <button type="submit" className="place-order-btn">
-              PLACE ORDER →
+            <button
+              type="submit"
+              className="place-order-btn"
+              disabled={loading}
+            >
+              {loading ? "PLACING ORDER..." : "PLACE ORDER →"}
             </button>
 
             <p className="terms-text">
-              By placing your order, you agree to our
-              <u> Terms & Conditions</u> and <u>Privacy Policy</u>.
+              By placing your order, you agree to our{" "}
+              <u>Terms & Conditions</u> and <u>Privacy Policy</u>.
             </p>
+
           </section>
+
         </aside>
 
       </form>
