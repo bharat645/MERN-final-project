@@ -2,7 +2,7 @@
 const express = require("express");
 const router = express.Router();
 
-require("../middleware/uploadmiddleware");
+const upload = require("../middleware/uploadmiddleware");
 const protect = require("../middleware/authMiddleware");
 const admin = require("../middleware/adminMiddleware");
 
