@@ -12,7 +12,6 @@ const UseHero = ({
   showButton = true,
   height = "80vh",
 }) => {
-  const [showPromo, setShowPromo] = useState(true);
   const navigate = useNavigate();
 
   const handleBtnClick = () => {

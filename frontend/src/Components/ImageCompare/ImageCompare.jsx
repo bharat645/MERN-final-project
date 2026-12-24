@@ -12,7 +12,7 @@ function ImageCompare({
   productId,
 }) {
   const [position, setPosition] = useState(50);
-  const navigate = useNavigate(); // 3. Initialize karein
+  const navigate = useNavigate(); 
 
   return (
     <section className={`image-compare-section ${reverse ? "reverse" : ""}`}>

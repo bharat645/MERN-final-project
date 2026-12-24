@@ -2,6 +2,8 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getProductById } from "../services/api";
+import { StoryRow } from "../Components/BrandStory/BrandStory";
+import ShopTheLook from "../Components/ShopTheLook/ShopLook";
 
 import "./ProductDetail.css";
 import Collections from "../Components/colllections/collection";
@@ -22,7 +24,6 @@ const ProductDetail = ({ onAddToCart }) => {
   const [openAccordion, setOpenAccordion] = useState("details");
   const [activeHotspot, setActiveHotspot] = useState(null);
 
-  // Fetch single product from MongoDB
   useEffect(() => {
     const fetchProduct = async () => {
       try {
@@ -43,7 +44,6 @@ const ProductDetail = ({ onAddToCart }) => {
     fetchProduct();
   }, [id]);
 
-  // Product options
   const sizes =
     product?.sizes?.length
       ? product.sizes
@@ -54,7 +54,6 @@ const ProductDetail = ({ onAddToCart }) => {
       ? product.colors
       : ["Black"];
 
-  // Product images - support images array and old single image
   const productImages = product
     ? [
         ...(Array.isArray(product.images) ? product.images : []),
@@ -69,7 +68,6 @@ const ProductDetail = ({ onAddToCart }) => {
         )
     : [];
 
-  // Reset product selections
   useEffect(() => {
     if (product) {
       setSelectedImgIndex(0);
@@ -90,7 +88,6 @@ const ProductDetail = ({ onAddToCart }) => {
     }
   }, [product]);
 
-  // Loading state
   if (loading) {
     return (
       <div className="pd-not-found">
@@ -99,7 +96,6 @@ const ProductDetail = ({ onAddToCart }) => {
     );
   }
 
-  // Error state
   if (error || !product) {
     return (
       <div className="pd-not-found">
@@ -109,7 +105,6 @@ const ProductDetail = ({ onAddToCart }) => {
     );
   }
 
-  // Product information
   const isBag =
     product.category?.toLowerCase() === "bag";
 
@@ -134,7 +129,6 @@ const ProductDetail = ({ onAddToCart }) => {
         "Durable Material",
       ];
 
-  // Color mapping
   const colorMap = {
     Black: "#111111",
     White: "#ffffff",
@@ -146,7 +140,6 @@ const ProductDetail = ({ onAddToCart }) => {
     "Dark Brown": "#3b1b19",
   };
 
-  // Product hotspots
   const hotspots = [
     {
       id: 1,
@@ -168,7 +161,6 @@ const ProductDetail = ({ onAddToCart }) => {
     },
   ];
 
-  // Previous image
   const handlePrevImg = () => {
     if (productImages.length <= 1) return;
 
@@ -179,7 +171,6 @@ const ProductDetail = ({ onAddToCart }) => {
     );
   };
 
-  // Next image
   const handleNextImg = () => {
     if (productImages.length <= 1) return;
 
@@ -190,14 +181,12 @@ const ProductDetail = ({ onAddToCart }) => {
     );
   };
 
-  // Accordion toggle
   const toggleAccordion = (section) => {
     setOpenAccordion((prev) =>
       prev === section ? "" : section
     );
   };
 
-  // Cart product
   const getCartProduct = () => ({
     ...product,
     id: product._id || product.id,
@@ -208,14 +197,12 @@ const ProductDetail = ({ onAddToCart }) => {
     quantity,
   });
 
-  // Add to cart
   const handleAddToCart = () => {
     if (isSoldOut || !onAddToCart) return;
 
     onAddToCart(getCartProduct());
   };
 
-  // Buy Now
   const handleBuyNow = () => {
     if (isSoldOut || !onAddToCart) return;
 
@@ -226,12 +213,10 @@ const ProductDetail = ({ onAddToCart }) => {
   return (
     <div className="product-detail-page">
 
-      {/* MAIN PRODUCT SECTION */}
       <section className="pd-main-container">
 
         <div className="pd-gallery">
 
-          {/* Product Thumbnails */}
           <div className="pd-thumbnails">
             {productImages.map((img, index) => (
               <button
@@ -251,7 +236,6 @@ const ProductDetail = ({ onAddToCart }) => {
             ))}
           </div>
 
-          {/* Main Product Image */}
           <div className="pd-main-image-box">
             {productImages.length > 0 ? (
               <img
@@ -288,7 +272,6 @@ const ProductDetail = ({ onAddToCart }) => {
 
         </div>
 
-        {/* PRODUCT INFORMATION */}
         <div className="pd-info">
 
           <h1 className="pd-title">
@@ -313,7 +296,6 @@ const ProductDetail = ({ onAddToCart }) => {
             Key Product Highlights
           </div>
 
-          {/* SIZE SELECTOR */}
           {!isBag && (
             <div className="pd-option-group">
 
@@ -346,7 +328,6 @@ const ProductDetail = ({ onAddToCart }) => {
             </div>
           )}
 
-          {/* COLOR SELECTOR */}
           <div className="pd-option-group">
 
             <div className="pd-option-header">
@@ -376,7 +357,6 @@ const ProductDetail = ({ onAddToCart }) => {
 
           </div>
 
-          {/* STOCK STATUS */}
           <div className="pd-stock-status">
 
             <span
@@ -391,7 +371,6 @@ const ProductDetail = ({ onAddToCart }) => {
 
           </div>
 
-          {/* QUANTITY AND ADD TO CART */}
           <div className="pd-action-row">
 
             <div className="pd-qty-box">
@@ -433,7 +412,6 @@ const ProductDetail = ({ onAddToCart }) => {
 
           </div>
 
-          {/* BUY NOW */}
           <button
             type="button"
             className="pd-buy-now-btn"
@@ -443,10 +421,8 @@ const ProductDetail = ({ onAddToCart }) => {
             BUY NOW
           </button>
 
-          {/* ACCORDIONS */}
           <div className="pd-accordions">
 
-            {/* DETAILS */}
             <div className="pd-accordion-item">
 
               <button
@@ -486,7 +462,6 @@ const ProductDetail = ({ onAddToCart }) => {
 
             </div>
 
-            {/* FEATURES */}
             <div className="pd-accordion-item">
 
               <button
@@ -519,56 +494,20 @@ const ProductDetail = ({ onAddToCart }) => {
 
       </section>
 
-      {/* INSPIRATION SECTION */}
       <section className="pd-split-section">
-
-        <div className="pd-split-text">
-          <h2>The Inspiration</h2>
-
-          <p>
-            {product.inspiration ||
-              "Inspired by timeless design, confidence, and the spirit of the next generation."}
-          </p>
-        </div>
-
-        <div className="pd-split-media hotspot-container">
-
-          {productImages[0] && (
-            <img
-              src={productImages[0]}
-              alt="Product Inspiration"
-            />
-          )}
-
-          {hotspots.map((spot) => (
-            <div
-              key={spot.id}
-              className="pd-hotspot-dot"
-              style={{
-                top: spot.top,
-                left: spot.left,
-              }}
-              onMouseEnter={() => setActiveHotspot(spot.id)}
-              onMouseLeave={() => setActiveHotspot(null)}
-              onClick={() =>
-                setActiveHotspot(
-                  activeHotspot === spot.id ? null : spot.id
-                )
-              }
-            >
-              {activeHotspot === spot.id && (
-                <div className="pd-hotspot-tooltip">
-                  {spot.text}
-                </div>
-              )}
-            </div>
-          ))}
-
-        </div>
-
+  <ShopTheLook
+  image={productImages[selectedImgIndex] || product.image}
+  imagePosition="right"
+  sectionTitle=""
+  title="The Inspiration"
+  description={
+    product.inspiration ||
+    "Inspired by timeless design, confidence, and the spirit of the next generation."
+  }
+  hotspots={hotspots}
+  buttonText=""
+/>
       </section>
-
-      {/* PRODUCT SPECIFICATIONS */}
       <section className="pd-spec-section">
 
         <h2>The Details</h2>
@@ -614,31 +553,18 @@ const ProductDetail = ({ onAddToCart }) => {
 
       </section>
 
-      {/* UP CLOSE SECTION */}
       <section className="pd-upclose-section">
 
-        <div className="story-row reverse-mobile">
-
-          <div className="story-text">
-            <h2>UP CLOSE</h2>
-
-            <p>
-              Every stitch, every detail, and every design is crafted
-              with purpose. Explore the quality, craftsmanship, and
-              signature style that make every Raftaar piece stand out.
-            </p>
-          </div>
-
-          <div className="story-media-wrapper frame-left">
-            <img
-              src={bottom}
-              alt="Mindset maroon hoodie detail"
-            />
-          </div>
-
-        </div>
+        <StoryRow
+          image={bottom}
+          alt="Mindset maroon hoodie detail"
+          title="UP CLOSE"
+          description="Every stitch, every detail, and every design is crafted with purpose. Explore the quality, craftsmanship, and signature style that make every Raftaar piece stand out."
+          reverse
+        />
 
       </section>
+
 
       <section className="pd-collections-section">
 

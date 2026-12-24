@@ -1,13 +1,15 @@
-/* ==================== GLOBAL & PAGE RESET ==================== */
+
 .product-detail-page {
   width: 100%;
   background-color: #ffffff;
   color: #1c1c1c;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
   padding-top: 28px;
 }
 
-/* ==================== 1. TOP PRODUCT SECTION ==================== */
+
+
 .pd-main-container {
   max-width: 1420px;
   margin: 0 auto;
@@ -18,7 +20,7 @@
   align-items: start;
 }
 
-/* Gallery (Left Thumbnails + Main Image) */
+
 .pd-gallery {
   display: flex;
   gap: 20px;
@@ -74,6 +76,7 @@
   display: block;
 }
 
+
 .pd-slider-arrow {
   position: absolute;
   top: 50%;
@@ -100,7 +103,8 @@
   right: 6px;
 }
 
-/* Right Column Info */
+
+
 .pd-info {
   padding-top: 4px;
 }
@@ -166,7 +170,7 @@
   color: #1c1c1c;
 }
 
-/* Size & Color Option Groups */
+
 .pd-option-group {
   border-top: 1px solid #e6e6e6;
   padding: 16px 0;
@@ -216,7 +220,6 @@
   border-color: #9e9e9e;
 }
 
-/* Diagonal Cross Line for Sold Out Sizes (Screenshot match) */
 .pd-size-btn.sold-out {
   color: #777777;
   background-image: linear-gradient(
@@ -252,7 +255,8 @@
   display: block;
 }
 
-/* Stock Status */
+
+
 .pd-stock-status {
   display: flex;
   align-items: center;
@@ -262,15 +266,24 @@
   color: #222222;
 }
 
-.stock-dot.orange {
+.stock-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #e65100;
   display: inline-block;
 }
 
-/* Quantity + Add to Cart / Sold Out Row */
+.stock-dot.in {
+  background-color: #2e9d50;
+}
+
+.stock-dot.low,
+.stock-dot.orange {
+  background-color: #e65100;
+}
+
+
+
 .pd-action-row {
   display: flex;
   gap: 12px;
@@ -316,14 +329,44 @@
   background-color: #333333;
 }
 
-.pd-add-btn.sold-out-btn {
+.pd-add-btn:disabled,
+.pd-add-btn.disabled {
   background-color: #fafafa;
   border-color: #dcdcdc;
   color: #555555;
   cursor: not-allowed;
 }
 
-/* Buy with Shop Button */
+
+
+.pd-buy-now-btn {
+  width: 100%;
+  height: 46px;
+  background-color: #7d5cf6;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.pd-buy-now-btn:hover:not(:disabled) {
+  background-color: #6945f2;
+}
+
+.pd-buy-now-btn:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+
+
 .pd-shop-pay-btn {
   width: 100%;
   height: 46px;
@@ -367,33 +410,7 @@
   cursor: pointer;
 }
 
-/* BUY NOW BUTTON */
 
-.pd-buy-now-btn {
-  width: 100%;
-  height: 46px;
-  background-color: #7d5cf6;
-  color: #ffffff;
-  border: none;
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.2s ease;
-}
-
-.pd-buy-now-btn:hover:not(:disabled) {
-  background-color: #6945f2;
-}
-
-.pd-buy-now-btn:disabled {
-  opacity: 0.75;
-  cursor: not-allowed;
-}
 .pd-accordions {
   border-top: 1px solid #e6e6e6;
 }
@@ -440,7 +457,7 @@
   margin-bottom: 6px;
 }
 
-/* ==================== 2. THE INSPIRATION SECTION ==================== */
+
 .pd-inspiration-wrapper {
   padding-top: 30px;
 }
@@ -454,12 +471,12 @@
 }
 
 .pd-split-section {
+  width: 100%;
   max-width: 1420px;
+  min-height: 600px;
   margin: 0 auto 90px;
-  padding: 0 5%;
-  display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 60px;
+  padding: 40px 5%;
+  display: flex;
   align-items: center;
 }
 
@@ -494,7 +511,6 @@
   display: block;
 }
 
-/* Framed L-Border for UP CLOSE Section (Screenshot 4 match) */
 .pd-split-media.framed-media {
   background: transparent;
   border-left: 1px solid #999999;
@@ -503,7 +519,8 @@
   height: 450px;
 }
 
-/* Interactive Hotspot Circles (Screenshot 2 & 7 match) */
+
+
 .pd-hotspot-dot {
   position: absolute;
   width: 22px;
@@ -534,6 +551,8 @@
   z-index: 10;
   pointer-events: none;
 }
+
+
 
 .pd-spec-section {
   max-width: 650px;
@@ -572,7 +591,8 @@
   color: #1c1c1c;
 }
 
-/* ==================== 5. EXPLORE OUR COLLECTIONS SECTION ==================== */
+
+
 .pd-collections-section {
   padding: 30px 0 70px;
 }
@@ -586,8 +606,9 @@
   color: #1c1c1c;
 }
 
-/* ==================== RESPONSIVE DESIGN ==================== */
+
 @media (max-width: 1024px) {
+
   .pd-main-container {
     grid-template-columns: 1fr;
     gap: 36px;
@@ -600,11 +621,110 @@
   .pd-main-image-box {
     min-height: 480px;
   }
+
 }
 
+
 @media (max-width: 768px) {
+
+  .product-detail-page {
+    padding-top: 15px;
+  }
+
+
   .pd-gallery {
     flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  .pd-thumbnails {
+    flex-direction: row;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .pd-thumb-item {
+    width: calc(25% - 8px);
+    height: 85px;
+    flex: 1;
+  }
+
+  .pd-main-image-box {
+    min-height: 400px;
+  }
+
+
+  .pd-title {
+    font-size: 24px;
+  }
+
+  .pd-action-row {
+    gap: 8px;
+  }
+
+  .pd-qty-box {
+    width: 120px;
+    padding: 0 12px;
+  }
+
+
+  .pd-split-section {
+    width: 100%;
+    min-height: 450px;
+    padding: 30px 15px;
+    margin: 0 auto 50px;
+    display: flex;
+    align-items: center;
+  }
+
+  .pd-split-text {
+    width: 100%;
+  }
+
+  .pd-split-text h2,
+  .pd-split-text h3 {
+    font-size: 22px;
+  }
+
+  .pd-split-text p {
+    max-width: 100%;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .pd-split-media {
+    width: 100%;
+    height: 380px;
+  }
+
+  .pd-split-media.framed-media {
+    width: 100%;
+    height: 380px;
+    padding: 0 0 12px 12px;
+  }
+
+
+  .pd-spec-section {
+    margin: 30px auto 60px;
+  }
+
+  .pd-spec-section h2 {
+    font-size: 24px;
+  }
+
+  .pd-spec-row {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 10px;
+  }
+
+
+  .pd-collections-section {
+    padding: 25px 0 50px;
+  }
+
+  .pd-collections-heading {
+    font-size: 18px;
+    margin-bottom: 25px;
   }
 
 }

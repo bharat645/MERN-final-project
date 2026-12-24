@@ -23,7 +23,7 @@ function Home() {
   const navigate = useNavigate();
 
   const handleShopClick = () => {
-    navigate("/products/7");
+    navigate("/products/6b24f9f398634a390c0e5250");
   };
   return (
     <>
@@ -35,7 +35,7 @@ function Home() {
         title="Inspired by Heritage. Designed for Today."
         description="Modern streetwear rooted in Sikh values, made with premium quality and timeless style."
         buttonText="SHOP NOW"
-        productId={1}
+        productId={"6b2665e192e32a5e01276439"}
       />
 
       <ProductInfo />

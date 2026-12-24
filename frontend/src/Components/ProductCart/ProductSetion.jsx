@@ -20,7 +20,6 @@ const ProductSection = ({
   const [maxPrice, setMaxPrice] = useState("");
   const [sortBy, setSortBy] = useState("featured");
 
-  // Fetch products from MongoDB
   useEffect(() => {
     const fetchProducts = async () => {
       try {
@@ -40,7 +39,6 @@ const ProductSection = ({
     fetchProducts();
   }, []);
 
-  // Category matching
   const categoryMap = {
     hoodies: "hoodie",
     hoodie: "hoodie",
@@ -55,7 +53,6 @@ const ProductSection = ({
     categoryMap[category.toLowerCase()] ||
     category.toLowerCase();
 
-  // Filter active products
   let filteredProducts = products.filter((product) => {
     const productCategory = product.category?.toLowerCase();
 
@@ -90,7 +87,6 @@ const ProductSection = ({
     );
   });
 
-  // Sort products
   const sortFunctions = {
     featured: (a, b) => 0,
     relevant: (a, b) => 0,
@@ -115,7 +111,6 @@ const ProductSection = ({
     { value: "high", label: "Price, high to low" },
   ];
 
-  // Horizontal scroll
   const handleScroll = (direction) => {
     if (rowRef.current) {
       rowRef.current.scrollBy({
@@ -125,7 +120,6 @@ const ProductSection = ({
     }
   };
 
-  // Clear filters
   const clearFilters = () => {
     setAvailability("all");
     setMinPrice("");
@@ -165,7 +159,6 @@ const ProductSection = ({
         </div>
       )}
 
-      {/* Background Overlay */}
       {activeDrawer && (
         <div
           className="drawer-overlay"
@@ -173,7 +166,6 @@ const ProductSection = ({
         ></div>
       )}
 
-      {/* Filter / Sort Drawer */}
       <div
         className={`product-drawer ${
           activeDrawer ? "drawer-open" : ""

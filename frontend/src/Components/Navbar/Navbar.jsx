@@ -75,7 +75,6 @@ const Navbar = ({
   return (
     <nav className="navbar">
 
-      {/* Mobile Menu Button */}
       <button
         className="menubtn"
         onClick={() => setMenuOpen(!menuOpen)}
@@ -84,14 +83,12 @@ const Navbar = ({
         {menuOpen ? <FaTimes /> : <FaBars />}
       </button>
 
-      {/* Website Logo */}
       <div className="navbar-log">
         <Link to="/" onClick={closeMenu}>
           <img src={logoicon} alt="logo" />
         </Link>
       </div>
 
-      {/* Navigation Menu */}
       <div className={`navbar-menu ${menuOpen ? "show-menu" : ""}`}>
 
         <div className="mobile-menu-close">
@@ -107,7 +104,6 @@ const Navbar = ({
           <li><Link to="/contact" onClick={closeMenu}>Contact Us</Link></li>
         </ul>
 
-        {/* Featured Collection - Mobile Only */}
         <div className="mobile-featured">
           <h3>Featured Collection</h3>
           <ProductSection layout="row" />
@@ -115,10 +111,8 @@ const Navbar = ({
 
       </div>
 
-      {/* Profile and Cart */}
       <div className="navbar-cart-profile">
 
-        {/* Account Button */}
         <button
           type="button"
           className={`navbar-profile-btn ${user ? "logged-in" : ""}`}
@@ -130,7 +124,6 @@ const Navbar = ({
             : <FaRegUser />}
         </button>
 
-        {/* Account Popup */}
         {accountOpen && (
           <div className="account-popup">
 
@@ -173,7 +166,6 @@ const Navbar = ({
           </div>
         )}
 
-        {/* Cart Button */}
         <button
           type="button"
           className="navbar-cart-btn"
