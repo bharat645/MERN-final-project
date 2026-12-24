@@ -178,7 +178,6 @@
   margin-bottom: 15px;
 }
 
-/* Product Images Section */
 
 .admin-image-help {
   color: #666;
@@ -259,7 +258,6 @@
   background: #a51e1e;
 }
 
-/* Responsive Design */
 
 @media (max-width: 700px) {
   .admin-page {

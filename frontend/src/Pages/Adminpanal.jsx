@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./AdminPanel.css";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://mern-final-project-l6t8.onrender.com/api";
 
 const emptyImages = ["", "", "", ""];
 
@@ -37,7 +37,6 @@ const AdminPanel = () => {
 
   const token = localStorage.getItem("token");
 
-  // Fetch Products
   const fetchProducts = async () => {
     try {
       const response = await fetch(`${API_URL}/products`);
@@ -53,7 +52,6 @@ const AdminPanel = () => {
     }
   };
 
-  // Fetch All Orders
   const fetchOrders = async () => {
     try {
       const response = await fetch(`${API_URL}/orders`, {
@@ -74,7 +72,6 @@ const AdminPanel = () => {
     }
   };
 
-  // Fetch All Users
   const fetchUsers = async () => {
     try {
       const response = await fetch(`${API_URL}/auth/users`, {
@@ -95,14 +92,12 @@ const AdminPanel = () => {
     }
   };
 
-  // Load Dashboard Data
   useEffect(() => {
     fetchProducts();
     fetchOrders();
     fetchUsers();
   }, []);
 
-  // Product Form Change
   const handleChange = (e) => {
     setForm((previous) => ({
       ...previous,
@@ -110,7 +105,6 @@ const AdminPanel = () => {
     }));
   };
 
-  // Image URL Change
   const handleImageUrlChange = (index, value) => {
     setForm((previous) => {
       const images = [...previous.images];
@@ -120,7 +114,6 @@ const AdminPanel = () => {
     });
   };
 
-  // Upload Image to Cloudinary
   const handleImageUpload = async (e, index) => {
     const file = e.target.files?.[0];
 
@@ -179,12 +172,10 @@ const AdminPanel = () => {
     }
   };
 
-  // Remove Image
   const removeImage = (index) => {
     handleImageUrlChange(index, "");
   };
 
-  // Add or Update Product
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -301,7 +292,6 @@ const AdminPanel = () => {
     });
   };
 
-  // Delete Product
   const handleDelete = async (id) => {
     if (
       !window.confirm(
@@ -337,7 +327,6 @@ const AdminPanel = () => {
     }
   };
 
-  // Update Order Status
   const handleOrderStatus = async (orderId, orderStatus) => {
     if (!token) {
       alert("Please login as admin");
@@ -377,7 +366,6 @@ const AdminPanel = () => {
     }
   };
 
-  // Cancel Edit
   const handleCancel = () => {
     setForm({
       ...initialForm,
@@ -391,7 +379,6 @@ const AdminPanel = () => {
   return (
     <div className="admin-page">
 
-      {/* Admin Header */}
       <div className="admin-header">
         <div>
           <h1>RAFTAAR Admin Panel</h1>
@@ -403,7 +390,6 @@ const AdminPanel = () => {
         </button>
       </div>
 
-      {/* Dashboard Stats */}
       <div className="admin-stats">
 
         <div className="admin-stat-card">
@@ -441,7 +427,6 @@ const AdminPanel = () => {
 
       </div>
 
-      {/* Add Product Form */}
       <section className="admin-section">
 
         <h2>
@@ -502,7 +487,6 @@ const AdminPanel = () => {
               />
             </div>
 
-            {/* Product Images */}
             <div className="admin-field full-width">
 
               <label>
@@ -651,7 +635,6 @@ const AdminPanel = () => {
 
       </section>
 
-      {/* Products List */}
       <section className="admin-section">
 
         <h2>Products List ({products.length})</h2>
@@ -733,7 +716,6 @@ const AdminPanel = () => {
 
       </section>
 
-      {/* Orders Management */}
       <section className="admin-section">
 
         <h2>Orders Management ({orders.length})</h2>
@@ -833,7 +815,6 @@ const AdminPanel = () => {
 
       </section>
 
-      {/* Users Management */}
       <section className="admin-section">
 
         <h2>Users Management ({users.length})</h2>
